@@ -14,6 +14,10 @@ Run `npm test` with Node.js 18 or later. The suite includes rule tests and an in
 
 `index.html` contains the accessible structure, `styles.css` the presentation, `readiness.js` the pure validation and assessment rules, and `app.js` the form and results rendering. Review the sourced rules and dates whenever guidance changes.
 
+Version 2 provides a personalised checklist, progress summary and print view in English, Arabic and Malayalam. Arabic and Malayalam translations should be reviewed by native speakers before relying on them. The estimated deadline may be superseded by direct notification from the Authority.
+
+The selected language, answers and checklist ticks are stored only in this browser's localStorage, so ticks can be restored with the same assessment on this device. Editing an answer clears the saved assessment and ticks. If storage is blocked, the checker still works but cannot remember progress. No assessment data is sent automatically. Official links and the optional WhatsApp help button open external sites only when selected; the WhatsApp link includes the pending count and a prefilled message, not the answers or checklist contents. To change the help number, update `WHATSAPP_NUMBER` in `config.js`.
+
 ## Author and license
 
 Built by [Faijas Thacharakkal](https://itsmefaijas.com/) · Co-founder at [AutoTechServe](https://autotechserve.com/). MIT licensed.

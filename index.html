@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,77 +11,86 @@
 </head>
 <body>
   <main class="container">
+    <nav class="languages" aria-label="Language" data-i18n-aria-label="languageLabel">
+      <button type="button" data-language="en" lang="en">English</button>
+      <button type="button" data-language="ar" lang="ar">العربية</button>
+      <button type="button" data-language="ml" lang="ml">മലയാളം</button>
+    </nav>
     <header class="header">
       <svg class="logo" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title">
-        <title id="logo-title">Fawtara readiness document and checkmark logo</title>
+        <title id="logo-title" data-i18n="logoTitle">Fawtara readiness document and checkmark logo</title>
         <rect width="64" height="64" rx="14" fill="#ffffff"/>
         <path d="M18 12h22l8 8v29a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V15a3 3 0 0 1 3-3Z" fill="#e7f1f8" stroke="#0f4c81" stroke-width="2"/>
         <path d="M39 12v10h9M22 28h17M22 34h10" fill="none" stroke="#0f4c81" stroke-width="3"/>
         <path d="m27 43 4 4 9-10" fill="none" stroke="#d9251d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <div>
-        <h1>Oman Fawtara Readiness Checker</h1>
-        <p>Plan your next steps for Oman's e-invoicing rollout.</p>
-      </div>
+      <div><h1 data-i18n="pageTitle">Oman Fawtara Readiness Checker</h1><p data-i18n="subtitle">Plan your next steps for Oman's e-invoicing rollout.</p></div>
     </header>
-
     <div class="content">
-      <p class="intro">Enter your VAT status and annual supplies for the periods below. This independent, unofficial tool provides a planning estimate, not a compliance determination.</p>
-      <p>If the Oman Tax Authority has notified your business directly (for example, as a pilot participant), follow the dates in that notification.</p>
-      <noscript><p class="warning">JavaScript is required to calculate a readiness estimate.</p></noscript>
+      <p class="intro" data-i18n="intro">Enter your VAT status and annual supplies. This independent, unofficial tool provides a planning estimate, not a compliance determination.</p>
+      <p class="hint" data-i18n="privacy">Your answers and ticks stay in this browser on this device. No assessment data is sent automatically.</p>
+      <p data-i18n="notification">If the Oman Tax Authority has notified your business directly (for example, as a pilot participant), follow the dates in that notification.</p>
+      <p id="storage-warning" class="warning" role="status" hidden></p>
+      <noscript><p class="warning">JavaScript is required to calculate a readiness estimate. | يلزم JavaScript لحساب تقدير الجاهزية. | തയ്യാറെടുപ്പ് പരിശോധിക്കാൻ JavaScript ആവശ്യമാണ്.</p></noscript>
       <form id="readiness-form" novalidate>
         <div class="field">
-          <label for="vat-status">Is your business registered for VAT in Oman?</label>
+          <label for="vat-status" data-i18n="vatLabel">Is your business registered for VAT in Oman?</label>
           <select id="vat-status" name="vat" required aria-describedby="vat-error">
-            <option value="">Select VAT status</option>
-            <option value="yes">Yes — mandatory or voluntary registration</option>
-            <option value="no">No — not VAT registered</option>
-          </select>
-          <p class="error" id="vat-error"></p>
+            <option value="" data-i18n="vatSelect">Select VAT status</option>
+            <option value="yes" data-i18n="vatYes">Yes — mandatory or voluntary registration</option>
+            <option value="no" data-i18n="vatNo">No — not VAT registered</option>
+          </select><p class="error" id="vat-error"></p>
         </div>
-
         <div class="field">
-          <label for="actual-supplies">Total supplies from 1 April 2026 to 31 March 2027 (OMR)</label>
-          <p class="hint" id="actual-hint">Enter an amount without commas, with up to three decimal places. If the period is incomplete, use your best estimate.</p>
-          <input id="actual-supplies" name="actual" type="text" inputmode="decimal" autocomplete="off" maxlength="32" required aria-describedby="actual-hint actual-error">
+          <label for="actual-supplies" data-i18n="actualLabel">Total supplies from 1 April 2026 to 31 March 2027 (OMR)</label>
+          <p class="hint" id="actual-hint" data-i18n="actualHint">Enter an amount without commas, with up to three decimal places. If the period is incomplete, use your best estimate.</p>
+          <input id="actual-supplies" name="actual" type="text" inputmode="decimal" dir="ltr" autocomplete="off" maxlength="32" required aria-describedby="actual-hint actual-error">
           <p class="error" id="actual-error"></p>
         </div>
-
         <div class="field">
-          <label for="projected-supplies">Expected total supplies from 1 April 2027 to 31 March 2028 (OMR)</label>
-          <p class="hint" id="projected-hint">Enter your best estimate without commas, with up to three decimal places.</p>
-          <input id="projected-supplies" name="projected" type="text" inputmode="decimal" autocomplete="off" maxlength="32" required aria-describedby="projected-hint projected-error">
+          <label for="projected-supplies" data-i18n="projectedLabel">Expected total supplies from 1 April 2027 to 31 March 2028 (OMR)</label>
+          <p class="hint" id="projected-hint" data-i18n="projectedHint">Enter your best estimate without commas, with up to three decimal places.</p>
+          <input id="projected-supplies" name="projected" type="text" inputmode="decimal" dir="ltr" autocomplete="off" maxlength="32" required aria-describedby="projected-hint projected-error">
           <p class="error" id="projected-error"></p>
         </div>
-
         <div class="field">
-          <label for="system">How do you generate customer invoices?</label>
+          <label for="system" data-i18n="systemLabel">How do you generate customer invoices?</label>
           <select id="system" name="system" required aria-describedby="system-error">
-            <option value="">Select an invoicing system</option>
-            <option value="erp">Accounting software / ERP</option>
-            <option value="manual">Excel, Word, or paper</option>
-            <option value="pos">Retail POS / custom billing software</option>
-          </select>
-          <p class="error" id="system-error"></p>
+            <option value="" data-i18n="systemSelect">Select an invoicing system</option>
+            <option value="erp" data-i18n="systemErp">Accounting software / ERP</option>
+            <option value="manual" data-i18n="systemManual">Excel, Word, or paper</option>
+            <option value="pos" data-i18n="systemPos">Retail POS / custom billing software</option>
+          </select><p class="error" id="system-error"></p>
         </div>
-
-        <button class="btn" type="submit">Check readiness</button>
+        <button class="btn" type="submit" data-i18n="checkReadiness">Check readiness</button>
       </form>
-
-      <section id="result" class="result" aria-labelledby="result-title" aria-live="polite" hidden>
+      <section id="result" class="result" aria-labelledby="result-title" hidden>
         <span id="result-badge" class="badge"></span>
-        <h2 id="result-title"></h2>
+        <h2 id="result-title" tabindex="-1"></h2>
         <p id="result-description"></p>
         <p id="result-warning" class="warning" hidden></p>
-        <h3>Preparation checklist</h3>
-        <ul id="checklist" class="checklist"></ul>
+        <h3 data-i18n="checklistTitle">Your preparation checklist</h3>
+        <p data-i18n="checklistHint">Tick what you have done. Open an item for why and how.</p>
+        <div id="checklist"></div>
+        <button class="btn" id="check-progress" type="button" data-i18n="checkProgress">Check my progress</button>
+        <section id="progress-result" class="progress-result" aria-labelledby="progress-title" aria-live="polite" hidden>
+          <h3 id="progress-title" data-i18n="progressTitle">Your progress</h3>
+          <p id="progress-score"></p>
+          <progress id="progress-bar" max="100" value="0"></progress>
+          <p id="months-left"></p>
+          <h4 id="pending-title"></h4>
+          <div id="pending-items"></div>
+          <p id="whatsapp-note" class="hint" data-i18n="whatsappDisclosure" hidden>Opening WhatsApp shares the pending task count in a prefilled message, not your answers.</p>
+          <a id="whatsapp" class="help-button" target="_blank" rel="noopener noreferrer" data-i18n="whatsapp" hidden>Need help? Chat with AutoTechServe on WhatsApp</a>
+        </section>
+        <button id="print" class="secondary-button" type="button" data-i18n="print">Print / Save as PDF</button>
       </section>
     </div>
     <footer>
-      <p>Built by <a href="https://itsmefaijas.com/" target="_blank" rel="noopener noreferrer">Faijas Thacharakkal</a> · Co-founder at <a href="https://autotechserve.com/" target="_blank" rel="noopener noreferrer">AutoTechServe</a></p>
-      <p>Informational planning only. This tool is independent and unofficial. Check the <a href="https://tms.taxoman.gov.om/portal/potential-rollout-checking" target="_blank" rel="noopener noreferrer">Oman Tax Authority's official potential implementation period checker</a> and verify your obligations and dates with the Authority or a qualified adviser.</p>
-      <p>Legal basis for the e-invoicing timeline: Oman Tax Authority Decision No. 189/2026. See the <a href="https://omannews.gov.om/topics/en/80/show/130047/" target="_blank" rel="noopener noreferrer">Oman News Agency announcement</a>.</p>
-      <p>Background: <a href="https://www.bdo.com.om/en-gb/insights/oman-e-invoicing-2027-new-vat-requirements-and-implementation-deadlines" target="_blank" rel="noopener noreferrer">BDO's rollout summary</a> and <a href="https://gov.om/en/w/register-for-vat" target="_blank" rel="noopener noreferrer">Gov.om VAT registration</a>.</p>
+      <p><span data-i18n="builtBy">Built by</span> <a href="https://itsmefaijas.com/" target="_blank" rel="noopener noreferrer">Faijas Thacharakkal</a> · <span data-i18n="cofounder">Co-founder at</span> <a href="https://autotechserve.com/" target="_blank" rel="noopener noreferrer">AutoTechServe</a></p>
+      <p><span data-i18n="footerDisclaimer">Informational planning only. This tool is independent and unofficial. Check the</span> <a href="https://tms.taxoman.gov.om/portal/potential-rollout-checking" target="_blank" rel="noopener noreferrer" data-i18n="officialChecker">Oman Tax Authority's official potential implementation period checker</a> <span data-i18n="footerAdviser">and verify your obligations and dates with the Authority or a qualified adviser.</span></p>
+      <p><span data-i18n="legalBasis">Legal basis for the e-invoicing timeline: Oman Tax Authority Decision No. 189/2026. See the</span> <a href="https://omannews.gov.om/topics/en/80/show/130047/" target="_blank" rel="noopener noreferrer" data-i18n="ona">Oman News Agency announcement</a>.</p>
+      <p><span data-i18n="background">Background:</span> <a href="https://www.bdo.com.om/en-gb/insights/oman-e-invoicing-2027-new-vat-requirements-and-implementation-deadlines" target="_blank" rel="noopener noreferrer" data-i18n="bdo">BDO's rollout summary</a> <span data-i18n="and">and</span> <a href="https://gov.om/en/w/register-for-vat" target="_blank" rel="noopener noreferrer" data-i18n="govVat">Gov.om VAT registration</a>.</p>
     </footer>
   </main>
 </body>
