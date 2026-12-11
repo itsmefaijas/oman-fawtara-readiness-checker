@@ -1,0 +1,149 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oman Fawtara E-Invoicing Readiness Checker</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #d9251d;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 20px; line-height: 1.6; }
+    .container { max-width: 720px; margin: 20px auto; background: var(--card); border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); overflow: hidden; }
+    header { background: var(--primary); color: #fff; padding: 28px 32px; border-bottom: 4px solid var(--accent); }
+    header h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+    .content { padding: 32px; }
+    .step { margin-bottom: 24px; }
+    .step label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 1.05rem; }
+    select, input[type="checkbox"] { cursor: pointer; }
+    select { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; background: #fff; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 14px 24px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; width: 100%; transition: background 0.2s; }
+    .btn:hover { background: var(--primary-dark); }
+    .result-box { display: none; margin-top: 28px; padding: 24px; background: #f8fafc; border: 1px solid var(--border); border-left: 5px solid var(--primary); border-radius: 8px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; margin-bottom: 12px; }
+    .badge-high { background: #fee2e2; color: #991b1b; }
+    .badge-med { background: #fef3c7; color: #92400e; }
+    .badge-low { background: #dcfce7; color: #166534; }
+    .checklist { list-style: none; padding: 0; margin: 16px 0 0; }
+    .checklist li { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--primary); }
+    footer { text-align: center; padding: 20px; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--border); }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Oman Fawtara E-Invoicing Readiness Checker</h1>
+    <p>Quickly assess your SME's timeline and preparation checklist for Oman's 2027 e-invoicing rollout.</p>
+  </header>
+
+  <div class="content">
+    <div class="step">
+      <label for="vatStatus">1. Is your business registered for VAT in Oman?</label>
+      <select id="vatStatus">
+        <option value="yes">Yes — Mandatory or Voluntary VAT Registered</option>
+        <option value="no">No — Below mandatory threshold / Not registered</option>
+      </select>
+    </div>
+
+    <div class="step">
+      <label for="turnover">2. What is your approximate annual taxable turnover?</label>
+      <select id="turnover">
+        <option value="over5m">Above OMR 5,000,000</option>
+        <option value="mid">OMR 38,500 to OMR 5,000,000</option>
+        <option value="under38k">Below OMR 38,500</option>
+      </select>
+    </div>
+
+    <div class="step">
+      <label for="system">3. How do you currently generate customer invoices?</label>
+      <select id="system">
+        <option value="erp">Cloud Accounting / ERP (Zoho, Odoo, SAP, Tally, etc.)</option>
+        <option value="manual">Excel, Word, or Manual Paper Receipts</option>
+        <option value="pos">Retail POS / Custom Billing Software</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="checkReadiness()">Check Fawtara Readiness</button>
+
+    <div id="resultBox" class="result-box">
+      <span id="phaseBadge" class="badge"></span>
+      <h3 id="resultTitle" style="margin: 0 0 8px;"></h3>
+      <p id="resultDesc" style="margin: 0 0 16px; color: var(--muted);"></p>
+      
+      <strong>Your Actionable Preparation Checklist:</strong>
+      <ul id="checklistItems" class="checklist"></ul>
+    </div>
+  </div>
+
+  <footer>
+    Built by <a href="https://itsmefaijas.com/" target="_blank">Faijas Thacharakkal</a> • Co-founder at <a href="https://autotechserve.com/" target="_blank">AutoTechServe</a><br>
+    <small>Disclaimer: Informational planning helper only. Verify official timelines with the Oman Tax Authority.</small>
+  </footer>
+</div>
+
+<script>
+  function checkReadiness() {
+    const vat = document.getElementById('vatStatus').value;
+    const turnover = document.getElementById('turnover').value;
+    const system = document.getElementById('system').value;
+
+    const resultBox = document.getElementById('resultBox');
+    const badge = document.getElementById('phaseBadge');
+    const title = document.getElementById('resultTitle');
+    const desc = document.getElementById('resultDesc');
+    const list = document.getElementById('checklistItems');
+
+    let tasks = [
+      "Verify your active VATIN (VAT Identification Number) and Commercial Registration (CR) details.",
+      "Ensure customer master data includes accurate VATINs for B2B transactions.",
+      "Review invoice fields to ensure mandatory tax fields (tax rate, item breakdown, QR readiness) are captured."
+    ];
+
+    if (turnover === 'over5m') {
+      badge.className = 'badge badge-high';
+      badge.textContent = 'Priority: Phase 1 Target (April 2027)';
+      title.textContent = 'Early Rollout Group — Immediate Planning Recommended';
+      desc.textContent = 'Large taxpayers typically fall into the initial mandatory onboarding wave. Begin ERP/API readiness assessments early.';
+      tasks.unshift("Schedule an API integration & PEPPOL/XML format readiness review with your ERP vendor.");
+    } else if (vat === 'yes' || turnover === 'mid') {
+      badge.className = 'badge badge-med';
+      badge.textContent = 'Priority: Phase 2 / General VAT Rollout (October 2027)';
+      title.textContent = 'Standard Rollout Group — Prepare Systems in Advance';
+      desc.textContent = 'VAT-registered SMEs should ensure their billing software supports structured e-invoicing formats ahead of the October 2027 phase.';
+    } else {
+      badge.className = 'badge badge-low';
+      badge.textContent = 'Voluntary / Later Phase';
+      title.textContent = 'Monitor & Standardize Your Billing';
+      desc.textContent = 'While non-VAT businesses enter later, adopting digital invoicing now prevents last-minute migration bottlenecks.';
+    }
+
+    if (system === 'manual') {
+      tasks.push("Migrate away from Excel/Word/manual invoices to an e-invoicing-ready accounting platform.");
+    } else if (system === 'pos') {
+      tasks.push("Confirm with your POS provider whether they will support Oman Tax Authority e-invoice clearance/reporting.");
+    } else {
+      tasks.push("Check your accounting software's product roadmap for Oman Fawtara localization updates.");
+    }
+
+    list.innerHTML = tasks.map(t => `<li><input type="checkbox"><span>${t}</span></li>`).join('');
+    resultBox.style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
+```
