@@ -15,16 +15,20 @@ const files = {
   '/styles.css': ['styles.css', 'text/css'],
   '/app.js': ['app.js', 'text/javascript'],
   '/readiness.js': ['readiness.js', 'text/javascript'],
+  '/config.js': ['config.js', 'text/javascript'],
+  '/i18n/en.js': ['i18n/en.js', 'text/javascript'],
+  '/i18n/ar.js': ['i18n/ar.js', 'text/javascript'],
+  '/i18n/ml.js': ['i18n/ml.js', 'text/javascript'],
   '/test/interaction.html': ['test/interaction.html', 'text/html'],
 };
 
-test('browser validates inputs and replaces the checklist on recalculation', async (t) => {
+test('browser covers checklist, progress, translations, storage and recalculation', async (t) => {
   const browser = [process.env.CHROME_BIN, 'google-chrome', 'chromium', 'chromium-browser']
     .filter(Boolean).find((candidate) => spawnSync(candidate, ['--version'], { stdio: 'ignore' }).status === 0);
   if (!browser) return t.skip('Chrome or Chromium not found; set CHROME_BIN');
 
   const server = createServer(async (req, res) => {
-    const file = files[req.url];
+    const file = files[new URL(req.url, 'http://localhost').pathname];
     if (!file) {
       res.writeHead(404).end();
       return;
