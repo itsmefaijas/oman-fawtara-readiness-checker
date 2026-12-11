@@ -1,21 +1,19 @@
-# Oman Fawtara E-Invoicing Readiness Checker
+# Oman Fawtara Readiness Checker
 
-A lightweight, zero-dependency web tool to help businesses in **Oman** quickly assess their readiness for the **Fawtara** e-invoicing rollout (scheduled phases starting **April 2027** and **October 2027**).
+An independent, unofficial client-side planning tool for Oman's e-invoicing rollout. It is not tax or legal advice: check the [Oman Tax Authority's official potential implementation period checker](https://tms.taxoman.gov.om/portal/potential-rollout-checking) and confirm applicability, dates, qualifying supplies and technical requirements with the Authority or a qualified adviser.
 
-> **Disclaimer:** This tool is an informational planning helper for SMEs. Always verify official compliance dates and technical requirements directly with the **Oman Tax Authority**.
+The timeline is based on Oman Tax Authority Decision No. 189/2026; see the [Oman News Agency announcement](https://omannews.gov.om/topics/en/80/show/130047/). The estimate considers VAT status and reported total supplies for 1 April 2026–31 March 2027 and expected supplies for 1 April 2027–31 March 2028, following [BDO's rollout summary](https://www.bdo.com.om/en-gb/insights/oman-e-invoicing-2027-new-vat-requirements-and-implementation-deadlines). Either amount exceeding OMR 5 million suggests the earlier phase for a VAT-registered business; otherwise the later phase is presented as a possibility, not a determination. Once in scope, an e-invoicing obligation continues even if annual supplies later fall below OMR 5 million. If the Authority has notified your business directly, for example as a pilot participant, follow the dates in that notification. The OMR 38,500 warning for unregistered businesses is a prompt to check VAT registration, not a registration decision; see [Gov.om](https://gov.om/en/w/register-for-vat). Registration tests and qualifying periods may differ from the supplies used for the phase estimate.
 
-## Features
-- **Quick 3-Step Screening:** Checks VAT registration status and annual supply thresholds (OMR 5M / OMR 38,500).
-- **Actionable Next Steps:** Generates a practical software & invoicing preparation checklist.
-- **Zero Dependencies:** Single-file HTML/CSS/JS — runs directly in any browser or via GitHub Pages.
+Amounts are entered without grouping separators, as non-negative OMR values with up to three decimal places. They are calculated in whole baisa to avoid floating-point rounding; the maximum supported amount is OMR 9,007,199,254,740.991.
 
-## Live Demo
-Enable **GitHub Pages** on this repository to host the checker at:
-`https://<your-username>.github.io/oman-fawtara-readiness-checker/`
+## Run and test
 
-## Author
-Built by **Faijas Thacharakkal** ([itsmefaijas.com](https://itsmefaijas.com/)) — Co-founder at [AutoTechServe](https://autotechserve.com/).
+The site has no runtime dependencies. Serve the repository over HTTP (ES modules may not work from a `file://` URL), for example `python3 -m http.server 8000`, and open `http://localhost:8000/`. All asset paths are relative for GitHub Pages project sites.
 
-## License
-MIT License
-```
+Run `npm test` with Node.js 18 or later. The suite includes rule tests and an interaction test using a locally installed Chrome or Chromium browser. Set `CHROME_BIN` to its executable if it is not on the path; the browser test reports a skip when none is available.
+
+`index.html` contains the accessible structure, `styles.css` the presentation, `readiness.js` the pure validation and assessment rules, and `app.js` the form and results rendering. Review the sourced rules and dates whenever guidance changes.
+
+## Author and license
+
+Built by [Faijas Thacharakkal](https://itsmefaijas.com/) · Co-founder at [AutoTechServe](https://autotechserve.com/). MIT licensed.

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Readiness interaction test</title></head>
+<body data-result="pending">
+<iframe src="../index.html" title="Readiness checker"></iframe>
+<pre id="output"></pre>
+<script>
+  document.querySelector('iframe').addEventListener('load', (event) => {
+    try {
+      const doc = event.target.contentDocument;
+      const get = (id) => doc.getElementById(id);
+      const check = (condition, message) => { if (!condition) throw new Error(message); };
+      const submit = () => get('readiness-form').requestSubmit();
+
+      check(doc.body.textContent.includes('independent, unofficial'), 'tool must be identified as independent and unofficial');
+      check(doc.body.textContent.includes('follow the dates in that notification'), 'direct notification guidance must be visible');
+      check(doc.querySelector('footer').textContent.includes('Decision No. 189/2026'), 'footer must cite the decision');
+      check(doc.querySelector('a[href="https://tms.taxoman.gov.om/portal/potential-rollout-checking"]'), 'official checker link must be present');
+      submit();
+      check(get('result').hidden, 'empty form must not show a result');
+      check(get('vat-status').getAttribute('aria-invalid') === 'true', 'missing VAT must be identified');
+      check(get('actual-error').textContent, 'missing amount must be identified');
+      get('vat-status').value = 'no';
+      get('actual-supplies').value = 'not-a-number';
+      get('projected-supplies').value = '0';
+      get('system').value = 'manual';
+      submit();
+      check(get('result').hidden && get('actual-error').textContent, 'invalid amount must not produce a result');
+      get('actual-supplies').value = '38500';
+      submit();
+      check(!get('result').hidden && !get('result-warning').hidden, 'mismatch warning must be visible');
+      check(get('result-badge').textContent === 'Needs verification', 'unregistered status must be verified');
+      check(get('checklist').querySelectorAll('li').length === 4, 'expected four checklist items');
+      check(get('checklist').querySelectorAll('label input[type=checkbox]').length === 4, 'checkboxes must have labels');
+      get('checklist').querySelector('input').checked = true;
+      get('vat-status').value = 'yes';
+      get('vat-status').dispatchEvent(new Event('input', { bubbles: true }));
+      check(get('result').hidden, 'editing an answer must hide the stale estimate');
+      get('projected-supplies').value = '5000000.001';
+      get('system').value = 'pos';
+      submit();
+      check(get('result-warning').hidden, 'old warning must be cleared');
+      check(get('result-badge').textContent === 'Potential earlier rollout', 'projected supplies must update the result');
+      check(get('result-description').textContent.includes('obligation continues even if annual supplies later fall below OMR 5 million'), 'registered result must explain continuing obligations');
+      check(get('checklist').querySelectorAll('li').length === 4, 'recalculation must replace checklist items');
+      check(!get('checklist').querySelector('input').checked, 'recalculation must replace old checkboxes');
+      check(get('checklist').textContent.includes('POS or custom'), 'system-specific action must update');
+      check(!get('checklist').textContent.includes('replace manual'), 'old system action must be removed');
+      get('actual-supplies').value = '';
+      submit();
+      check(get('result').hidden, 'invalid recalculation must hide stale result');
+      document.body.dataset.result = 'pass';
+      document.getElementById('output').textContent = 'Interaction checks passed';
+    } catch (error) {
+      document.body.dataset.result = 'fail';
+      document.getElementById('output').textContent = error.stack;
+    }
+  });
+</script>
+</body>
+</html>
