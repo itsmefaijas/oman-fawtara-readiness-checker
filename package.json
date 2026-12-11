@@ -1,0 +1,11 @@
+{
+  "name": "oman-fawtara-readiness-checker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
