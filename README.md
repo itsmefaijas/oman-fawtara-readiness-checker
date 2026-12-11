@@ -18,6 +18,14 @@ Version 2 provides a personalised checklist, progress summary and print view in 
 
 The selected language, answers and checklist ticks are stored only in this browser's localStorage, so ticks can be restored with the same assessment on this device. Editing an answer clears the saved assessment and ticks. If storage is blocked, the checker still works but cannot remember progress. No assessment data is sent automatically. Official links and the optional WhatsApp help button open external sites only when selected; the WhatsApp link includes the pending count and a prefilled message, not the answers or checklist contents. To change the help number, update `WHATSAPP_NUMBER` in `config.js`.
 
+The site's [sitemap](./sitemap.xml) lists the canonical GitHub Pages URL. The share button sends only a generic message and that URL, never assessment answers.
+
+To regenerate the social preview, use Chrome with FreeSans and FreeSerif installed (including Arabic and Malayalam glyphs):
+
+```sh
+google-chrome --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot=og-image.png "file://$PWD/tools/og-image.html"
+```
+
 ## Author and license
 
 Built by [Faijas Thacharakkal](https://itsmefaijas.com/) · Co-founder at [AutoTechServe](https://autotechserve.com/). MIT licensed.
