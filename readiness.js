@@ -52,7 +52,11 @@ export function assessReadiness(input) {
     status = 'standard';
     badge = 'Potential later rollout';
     title = 'Plan for the October 2027 phase';
-    description = 'Neither reported annual supplies amount exceeds OMR 5 million. Confirm your phase and dates with the Oman Tax Authority; previous obligations may still apply.';
+    description = 'Neither reported annual supplies amount exceeds OMR 5 million. Confirm your phase and dates with the Oman Tax Authority.';
+  }
+
+  if (input.vat === 'yes') {
+    description += ' Once your business is in scope, the e-invoicing obligation continues even if annual supplies later fall below OMR 5 million.';
   }
 
   const systemTasks = {

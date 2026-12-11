@@ -54,6 +54,15 @@ test('registered businesses below the VAT threshold are not treated as inconsist
   assert.equal(result.warning, '');
 });
 
+test('both registered rollout results explain continuing obligations', () => {
+  for (const actual of ['0', '5000000.001']) {
+    const result = assessReadiness({ ...base, actual });
+    assert.match(result.description, /obligation continues even if annual supplies later fall below OMR 5 million/);
+  }
+  const unregistered = assessReadiness({ ...base, vat: 'no' });
+  assert.doesNotMatch(unregistered.description, /obligation continues/);
+});
+
 test('missing and unknown selections fail closed', () => {
   for (const value of ['', 'unknown', undefined, null]) {
     const result = assessReadiness({ ...base, vat: value, system: value });

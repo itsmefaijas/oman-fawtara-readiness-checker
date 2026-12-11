@@ -12,6 +12,10 @@
       const check = (condition, message) => { if (!condition) throw new Error(message); };
       const submit = () => get('readiness-form').requestSubmit();
 
+      check(doc.body.textContent.includes('independent, unofficial'), 'tool must be identified as independent and unofficial');
+      check(doc.body.textContent.includes('follow the dates in that notification'), 'direct notification guidance must be visible');
+      check(doc.querySelector('footer').textContent.includes('Decision No. 189/2026'), 'footer must cite the decision');
+      check(doc.querySelector('a[href="https://tms.taxoman.gov.om/portal/potential-rollout-checking"]'), 'official checker link must be present');
       submit();
       check(get('result').hidden, 'empty form must not show a result');
       check(get('vat-status').getAttribute('aria-invalid') === 'true', 'missing VAT must be identified');
@@ -37,6 +41,7 @@
       submit();
       check(get('result-warning').hidden, 'old warning must be cleared');
       check(get('result-badge').textContent === 'Potential earlier rollout', 'projected supplies must update the result');
+      check(get('result-description').textContent.includes('obligation continues even if annual supplies later fall below OMR 5 million'), 'registered result must explain continuing obligations');
       check(get('checklist').querySelectorAll('li').length === 4, 'recalculation must replace checklist items');
       check(!get('checklist').querySelector('input').checked, 'recalculation must replace old checkboxes');
       check(get('checklist').textContent.includes('POS or custom'), 'system-specific action must update');
