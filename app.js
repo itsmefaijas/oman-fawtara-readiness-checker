@@ -6,6 +6,7 @@ import ml from './i18n/ml.js';
 
 const translations = { en, ar, ml };
 const storageKey = 'fawtara-readiness-v2';
+const shareUrl = 'https://itsmefaijas.github.io/oman-fawtara-readiness-checker/';
 const officialLinks = {
   A1: 'https://tms.taxoman.gov.om/portal/potential-rollout-checking',
   A3: 'https://gov.om/en/w/register-for-vat',
@@ -33,6 +34,7 @@ let assessment = null;
 let completed = new Set();
 let showProgress = false;
 let errors = {};
+let shareStatus = '';
 
 function text(key, values = {}) {
   return translations[language][key].replace(/\{(\w+)\}/g, (_, name) => String(values[name] ?? ''));
@@ -77,6 +79,8 @@ function renderLanguage() {
     button.setAttribute('aria-pressed', String(button.dataset.language === language));
   });
   document.getElementById('progress-bar').setAttribute('aria-label', text('progressLabel'));
+  document.getElementById('share-whatsapp').href = `https://wa.me/?text=${encodeURIComponent(`${text('shareText')} ${shareUrl}`)}`;
+  document.getElementById('share-status').textContent = shareStatus ? text(shareStatus) : '';
   renderStorageWarning();
   renderErrors();
   if (assessment) renderResult();
@@ -230,6 +234,33 @@ document.getElementById('check-progress').addEventListener('click', () => {
   renderProgress();
 });
 document.getElementById('print').addEventListener('click', () => window.print());
+const shareFallback = document.getElementById('share-fallback');
+shareFallback.hidden = typeof navigator.share === 'function';
+document.getElementById('share-button').addEventListener('click', async () => {
+  shareStatus = '';
+  document.getElementById('share-status').textContent = '';
+  if (typeof navigator.share !== 'function') {
+    shareFallback.hidden = false;
+    return;
+  }
+  try {
+    await navigator.share({ title: text('shareTitle'), text: text('shareText'), url: shareUrl });
+  } catch (error) {
+    if (error?.name === 'AbortError') return;
+    shareFallback.hidden = false;
+    shareStatus = 'shareFailed';
+    document.getElementById('share-status').textContent = text(shareStatus);
+  }
+});
+document.getElementById('share-copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(shareUrl);
+    shareStatus = 'shareCopied';
+  } catch {
+    shareStatus = 'shareCopyFailed';
+  }
+  document.getElementById('share-status').textContent = text(shareStatus);
+});
 
 if (saved?.answers && typeof saved.answers === 'object') {
   const restored = assessReadiness(saved.answers);

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Share interaction test</title></head>
+<body data-result="pending">
+<iframe src="../share-target.html" title="Readiness checker"></iframe>
+<pre id="output"></pre>
+<script>
+  document.querySelector('iframe').addEventListener('load', async (event) => {
+    try {
+      const win = event.target.contentWindow;
+      const doc = win.document;
+      const get = (id) => doc.getElementById(id);
+      const check = (condition, message) => { if (!condition) throw new Error(message); };
+      const url = 'https://itsmefaijas.github.io/oman-fawtara-readiness-checker/';
+      const wait = () => new Promise((resolve) => setTimeout(resolve, 0));
+      check(get('result').hidden && get('share-button').offsetParent !== null, 'share must be visible before results');
+      check(!get('share-fallback').hidden, 'fallbacks must appear without native share');
+      check(get('share-whatsapp').target === '_blank' && get('share-whatsapp').rel.includes('noopener'), 'WhatsApp link must open safely');
+      get('vat-status').value = 'yes';
+      get('actual-supplies').value = '9876543.210';
+      get('projected-supplies').value = '1234567.890';
+      get('system').value = 'erp';
+      get('readiness-form').requestSubmit();
+      for (const [lang, text] of [['en', 'Free tool'], ['ar', 'أداة مجانية'], ['ml', 'സൗജന്യ ടൂൾ']]) {
+        doc.querySelector(`[data-language="${lang}"]`).click();
+        const href = get('share-whatsapp').getAttribute('href');
+        check(href.startsWith('https://wa.me/?text='), 'WhatsApp share must have no phone number');
+        check(href.includes('%20') && href.includes('%3A%2F%2F'), 'share text and URL must be encoded');
+        const message = decodeURIComponent(href.split('?text=')[1]);
+        check(message.includes(url), 'share must include canonical URL');
+        check(message.includes(text), 'share message must use the current language');
+        check(!message.includes('9876543') && !message.includes('1234567'), 'share must not contain answers');
+      }
+      get('share-copy').click();
+      await wait();
+      check(win.copiedValue === url, 'copy must contain only canonical URL');
+      check(get('share-status').textContent.includes('ലിങ്ക് കോപ്പി ചെയ്തു'), 'copy confirmation must use current language');
+      check(get('share-status').getAttribute('aria-live') === 'polite', 'copy confirmation must be announced');
+      Object.defineProperty(win.navigator, 'clipboard', { value: { writeText: async () => { throw new Error('denied'); } }, configurable: true });
+      doc.querySelector('[data-language="en"]').click();
+      get('share-copy').click();
+      await wait();
+      check(get('share-status').textContent.includes('Could not copy'), 'clipboard errors must be visible');
+      let nativeShare;
+      Object.defineProperty(win.navigator, 'share', { value: async (data) => { nativeShare = data; }, configurable: true });
+      get('share-button').click();
+      await wait();
+      check(nativeShare.url === url && nativeShare.title.includes('Free Oman') && nativeShare.text.includes('Free tool'), 'native share must receive title, text, URL');
+      check(!JSON.stringify(nativeShare).includes('9876543'), 'native share must not include answers');
+      Object.defineProperty(win.navigator, 'share', { value: async () => { throw new Error('unavailable'); }, configurable: true });
+      get('share-button').click();
+      await wait();
+      check(!get('share-fallback').hidden && get('share-status').textContent.includes('Sharing is unavailable'), 'native share failures must show fallbacks');
+      doc.querySelector('[data-language="ar"]').click();
+      check(doc.documentElement.dir === 'rtl' && get('share-button').textContent === 'شارك مع صديق', 'share controls must work in RTL');
+      document.body.dataset.result = 'pass';
+      document.getElementById('output').textContent = 'Share checks passed';
+    } catch (error) {
+      document.body.dataset.result = 'fail';
+      document.getElementById('output').textContent = error.stack;
+    }
+  });
+</script>
+</body>
+</html>
