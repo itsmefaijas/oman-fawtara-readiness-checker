@@ -65,6 +65,12 @@ function renderErrors() {
   }
 }
 
+function renderAnswered() {
+  const count = Object.values(fields).filter((field) => field.value.trim() !== '').length;
+  document.getElementById('answered').textContent = text('answered', { count });
+  document.getElementById('answered-bar').style.width = `${count * 25}%`;
+}
+
 function renderLanguage() {
   document.documentElement.lang = language;
   document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
@@ -83,6 +89,7 @@ function renderLanguage() {
   document.getElementById('share-status').textContent = shareStatus ? text(shareStatus) : '';
   renderStorageWarning();
   renderErrors();
+  renderAnswered();
   if (assessment) renderResult();
 }
 
@@ -194,7 +201,9 @@ function renderProgress() {
   progressResult.hidden = false;
 }
 
+form.addEventListener('change', renderAnswered);
 form.addEventListener('input', () => {
+  renderAnswered();
   assessment = null;
   completed.clear();
   showProgress = false;
