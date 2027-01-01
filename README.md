@@ -20,7 +20,7 @@ The selected language, answers and checklist ticks are stored only in this brows
 
 The site's [sitemap](./sitemap.xml) lists the canonical GitHub Pages URL. The share button sends only a generic message and that URL, never assessment answers.
 
-To regenerate the social preview, use Chrome with FreeSans and FreeSerif installed (including Arabic and Malayalam glyphs):
+To regenerate the social preview, use Chrome with internet access (the page loads Plus Jakarta Sans, Inter, IBM Plex Sans Arabic and Noto Sans Malayalam from Google Fonts):
 
 ```sh
 google-chrome --headless --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot=og-image.png "file://$PWD/tools/og-image.html"
