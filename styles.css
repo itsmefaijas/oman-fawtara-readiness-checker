@@ -119,7 +119,10 @@ select:hover, input[type="text"]:hover { border-color: var(--accent); }
 select:focus, input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); outline: none; }
 select { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-[aria-invalid="true"] { border-color: var(--error); }
+[aria-invalid="true"],
+select[aria-invalid="true"]:hover, select[aria-invalid="true"]:focus,
+input[aria-invalid="true"]:hover, input[aria-invalid="true"]:focus { border-color: var(--error); }
+select[aria-invalid="true"]:focus, input[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--error) 20%, transparent); }
 .error { margin: 6px 0 0; color: var(--error); font-size: .9rem; }
 .error:empty { display: none; }
 .btn { width: 100%; min-height: 52px; padding: 14px 24px; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--on-accent); font: inherit; font-family: var(--display); font-weight: 700; font-size: 1.05rem; cursor: pointer; transition: background-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease); box-shadow: 0 8px 24px var(--accent-soft); }
@@ -248,7 +251,7 @@ footer a { color: var(--accent-strong); font-weight: 600; }
 .help-button { background: #15803D; border-color: #15803D; color: #fff; }
 .help-button:hover { background: #166534; border-color: #166534; }
 @media print {
-  .result, .progress-result { animation: none; }
+  .result, .progress-result { animation: none; padding: 0; background: white; }
   #checklist section { border: 0; padding: 0; }
   .checklist input[type="checkbox"] { border-color: #000; }
   #months-left { padding: 0; background: none; color: #000; }

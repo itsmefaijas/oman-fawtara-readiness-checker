@@ -21,12 +21,17 @@
       if (step === 0) {
         frame.contentWindow.localStorage.clear();
         clickLanguage('en');
+        check(get('answered').textContent === '0 of 4 answered' && get('answered-bar').style.width === '0%', 'answered counter must start at zero');
         submit();
         check(get('result').hidden && get('actual-error').textContent, 'empty input must be rejected');
         change('vat-status', 'no');
         change('actual-supplies', '38500');
         change('projected-supplies', '0');
         change('system', 'manual');
+        check(get('answered').textContent === '4 of 4 answered' && get('answered-bar').style.width === '100%', 'answered counter must reach four');
+        change('projected-supplies', '');
+        check(get('answered').textContent === '3 of 4 answered' && get('answered-bar').style.width === '75%', 'clearing an answer must lower the counter');
+        change('projected-supplies', '0');
         submit();
         check(!get('result-warning').hidden, 'VAT mismatch must be visible');
         check([...get('checklist').querySelectorAll('li')].map((e) => e.dataset.item).join(',') === 'A3,A4', 'unregistered checklist must contain only A3 and A4');
@@ -49,8 +54,15 @@
         check(!get('checklist').querySelector('details').open, 'checklist details must start closed');
         check(get('result-description').textContent.includes('obligation continues'), 'registered result must explain continuing obligations');
         const boxes = get('checklist').querySelectorAll('input[type=checkbox]');
+        const sectionA = get('checklist').querySelector('section');
+        check(sectionA.querySelector('.section-count').textContent === '0/3' && !sectionA.classList.contains('complete'), 'section count must start at zero');
         boxes[0].click();
         boxes[2].click();
+        check(sectionA.querySelector('.section-count').textContent === '2/3', 'section count must follow ticks');
+        boxes[1].click();
+        check(sectionA.querySelector('.section-count').textContent === '3/3' && sectionA.classList.contains('complete'), 'finished section must be marked complete');
+        boxes[1].click();
+        check(!sectionA.classList.contains('complete'), 'unticking must clear the complete state');
         get('check-progress').click();
         check(get('progress-score').textContent.includes('2 of 16 done (13%)'), 'score must count ticks');
         check(get('progress-bar').value === 13, 'progress bar must match score');
@@ -63,6 +75,7 @@
         clickLanguage('ar');
         check(doc.documentElement.lang === 'ar' && doc.documentElement.dir === 'rtl', 'Arabic must apply RTL and lang');
         check(doc.querySelector('nav').getAttribute('aria-label') === 'اللغة', 'language switcher label must be translated');
+        check(get('answered').textContent === 'تمت الإجابة على 4 من 4', 'answered counter must be translated');
         check(frame.contentWindow.getComputedStyle(get('result')).borderRightWidth === '5px', 'RTL layout must mirror the result accent');
         check(decodeURIComponent(get('whatsapp').getAttribute('href').split('?text=')[1]).includes('لدي 14'), 'Arabic WhatsApp message must keep count and language');
         clickLanguage('ml');
@@ -73,6 +86,7 @@
         frame.src = '../index.html?reload=1';
       } else {
         check(doc.documentElement.lang === 'ml', 'chosen language must persist');
+        check(get('answered').textContent === '4-ൽ 4 എണ്ണത്തിന് ഉത്തരം നൽകി' && get('answered-bar').style.width === '100%', 'restored answers must show four answered');
         check(!get('result').hidden && get('checklist').querySelectorAll('input:checked').length === 2, 'answers and ticks must persist');
         clickLanguage('en');
         get('checklist').querySelectorAll('input:not(:checked)').forEach((box) => box.click());
