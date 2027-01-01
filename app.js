@@ -120,6 +120,15 @@ function itemDetails(id) {
   return { title: fill(title), container };
 }
 
+function updateSectionCounts() {
+  document.querySelectorAll('#checklist section').forEach((group) => {
+    const boxes = group.querySelectorAll('input[type="checkbox"]');
+    const done = [...boxes].filter((box) => box.checked).length;
+    group.querySelector('.section-count').textContent = `${done}/${boxes.length}`;
+    group.classList.toggle('complete', done === boxes.length);
+  });
+}
+
 function renderResult() {
   const badge = document.getElementById('result-badge');
   badge.textContent = text(`${assessment.status}Badge`);
@@ -137,7 +146,11 @@ function renderResult() {
     const ids = assessment.items.filter((id) => id.startsWith(section));
     if (!ids.length) continue;
     const group = element('section');
-    group.append(element('h4', text(`section${section}`)));
+    const heading = element('h4', text(`section${section}`));
+    const count = element('span');
+    count.className = 'section-count';
+    heading.append(' ', count);
+    group.append(heading);
     const list = element('ul');
     list.className = 'checklist';
     for (const id of ids) {
@@ -151,6 +164,7 @@ function renderResult() {
       checkbox.addEventListener('change', () => {
         if (checkbox.checked) completed.add(id);
         else completed.delete(id);
+        updateSectionCounts();
         showProgress = false;
         progressResult.hidden = true;
         save();
@@ -165,6 +179,7 @@ function renderResult() {
     sections.push(group);
   }
   checklist.replaceChildren(...sections);
+  updateSectionCounts();
   result.hidden = false;
   if (showProgress) renderProgress();
   else progressResult.hidden = true;
