@@ -16,6 +16,7 @@ const files = {
   '/app.js': ['app.js', 'text/javascript'],
   '/readiness.js': ['readiness.js', 'text/javascript'],
   '/config.js': ['config.js', 'text/javascript'],
+  '/theme.js': ['theme.js', 'text/javascript'],
   '/i18n/en.js': ['i18n/en.js', 'text/javascript'],
   '/i18n/ar.js': ['i18n/ar.js', 'text/javascript'],
   '/i18n/ml.js': ['i18n/ml.js', 'text/javascript'],
