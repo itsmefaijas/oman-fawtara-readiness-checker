@@ -5,6 +5,7 @@ export default {
   intro: 'Enter your VAT status and annual supplies. This independent, unofficial tool provides a planning estimate, not a compliance determination.',
   privacy: 'Your answers and ticks stay in this browser on this device. No assessment data is sent automatically.',
   languageLabel: 'Language',
+  themeLabel: 'Dark mode',
   notification: 'If the Oman Tax Authority has notified your business directly (for example, as a pilot participant), follow the dates in that notification.',
   storageWarning: 'Your browser is blocking local storage. Your answers and ticks cannot be saved on this device.',
   vatLabel: 'Is your business registered for VAT in Oman?',
