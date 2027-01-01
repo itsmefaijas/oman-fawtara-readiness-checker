@@ -218,3 +218,38 @@ footer a { color: var(--accent-strong); font-weight: 600; }
   .question-card .hint, .question-card .error { margin-inline-start: 0; }
 }
 @media print { .chips, .timeline { display: none !important; } }
+
+/* Results: status card, checklist cards with counts, progress panel, calm entrance. */
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.result:not([hidden]), .progress-result:not([hidden]) { animation: rise .3s var(--ease) both; }
+.result { padding: 28px; border-radius: var(--radius); background: linear-gradient(160deg, var(--accent-soft), transparent 45%), var(--card); }
+.result h2 { font-size: 1.5rem; }
+#result-description { color: var(--text); }
+.result > h3 { padding-top: 20px; border-top: 1px solid var(--border); }
+#checklist section { margin-top: 16px; padding: 4px 16px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); transition: border-color .3s var(--ease); }
+#checklist section.complete { border-color: var(--ok-line); }
+#checklist h4 { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 0; font-size: 1rem; }
+.section-count { padding: 2px 10px; border-radius: 999px; background: var(--card-2); color: var(--muted); font-family: var(--sans); font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#checklist section.complete .section-count { background: transparent; box-shadow: inset 0 0 0 1px var(--ok-line); color: var(--ok-ink); }
+.checklist input[type="checkbox"] { appearance: none; -webkit-appearance: none; display: inline-grid; place-items: center; width: 22px; height: 22px; margin: 2px 0 0; border: 2px solid var(--field-border); border-radius: 7px; background: var(--field); cursor: pointer; transition: background-color .2s var(--ease), border-color .2s var(--ease); }
+.checklist input[type="checkbox"]::after { content: ""; width: 10px; height: 6px; margin-top: -3px; border: solid var(--on-accent); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg) scale(0); transition: transform .2s var(--ease); }
+.checklist input[type="checkbox"]:checked { border-color: var(--accent); background: var(--accent); }
+.checklist input[type="checkbox"]:checked::after { transform: rotate(-45deg) scale(1); }
+.checklist input[type="checkbox"]:hover { border-color: var(--accent); }
+.checklist label:has(input:checked) span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--border); }
+.checklist details { margin-inline-start: 32px; }
+.checklist details[open] { margin-top: 6px; padding: 10px 14px; border-radius: 8px; background: var(--card); }
+#check-progress { margin-top: 20px; }
+.progress-result { padding: 22px; border-radius: var(--radius); }
+#progress-score { margin: 8px 0 12px; font-family: var(--display); font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#months-left { display: inline-block; margin-top: 14px; padding: 6px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font-weight: 600; font-size: .92rem; }
+#pending-items article { margin-top: 10px; padding: 12px 16px; border: 1px solid var(--border); border-inline-start: 3px solid var(--warn-line); border-radius: 8px; background: var(--card); }
+#pending-items h5 { margin: 0 0 4px; }
+.help-button { background: #15803D; border-color: #15803D; color: #fff; }
+.help-button:hover { background: #166534; border-color: #166534; }
+@media print {
+  .result, .progress-result { animation: none; }
+  #checklist section { border: 0; padding: 0; }
+  .checklist input[type="checkbox"] { border-color: #000; }
+  #months-left { padding: 0; background: none; color: #000; }
+}
