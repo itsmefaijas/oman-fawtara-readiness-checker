@@ -8,8 +8,12 @@ function current() {
   return root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
 }
 
+const themeColors = { dark: '#07111F', light: '#F4F7FB' };
+
 function sync() {
-  button.setAttribute('aria-pressed', String(current() === 'dark'));
+  const theme = current();
+  button.setAttribute('aria-pressed', String(theme === 'dark'));
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.content = themeColors[theme]; });
 }
 
 button.addEventListener('click', () => {
